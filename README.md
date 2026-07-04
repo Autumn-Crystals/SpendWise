@@ -2,6 +2,8 @@
 
 An AI-powered Next.js application that helps users make responsible purchasing decisions by analyzing their shopping cart against their budget and financial goals using Google Gemini AI.
 
+> Smart budgeting made simple with AI
+
 ## Features
 
 - 🤖 **AI-Powered Roasting** - Get intelligent feedback on purchase decisions
