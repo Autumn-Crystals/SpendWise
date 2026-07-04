@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  /* Default theme variables - will be overridden by JS */
+  --background: #0f0f23;
+  --foreground: #ffffff;
+  --card-bg: #1a1a2e;
+  --sidebar-bg: #16213e;
+  --text-secondary: #a1a1aa;
+  --border-color: #27272a;
+  
+  /* Accent colors - will be set by theme context */
+  --accent-primary: #3b82f6;
+  --accent-secondary: #1d4ed8;
+  --accent-bg: #1e3a8a;
+  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  
+  /* Legacy variables for backward compatibility */
+  --accent-blue: var(--accent-primary);
+  --accent-purple: #8b5cf6;
+}
+
+/* Light theme overrides */
+body.light {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --card-bg: #f8fafc;
+  --sidebar-bg: #f1f5f9;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+}
+
+/* Dark theme (default) */
+body.dark {
+  --background: #0f0f23;
+  --foreground: #ffffff;
+  --card-bg: #1a1a2e;
+  --sidebar-bg: #16213e;
+  --text-secondary: #a1a1aa;
+  --border-color: #27272a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-blue);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple);
+}
+
+/* Enhanced gradient backgrounds with animations */
+.gradient-blue {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, var(--accent-purple) 0%, #ec4899 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card shadows */
+.card-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.card-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced visual effects */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth color transitions for theme changes */
+.MuiCard-root,
+.MuiButton-root,
+.MuiTextField-root,
+.MuiAvatar-root {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced focus states - only for buttons, not text fields */
+.MuiButton-root:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Remove spinner arrows from number inputs */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove double outline on focused inputs */
+.MuiOutlinedInput-root.Mui-focused {
+  outline: none !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  outline: none !important;
+}
+
+/* Ensure no browser default outlines */
+.MuiTextField-root input:focus {
+  outline: none !important;
+}
+
+/* Smooth theme transitions */
+* {
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced animations for cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.MuiCard-root {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pulse animation for interactive elements */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.MuiButton-root:active {
+  animation: pulse 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gradient utility classes */
+.bg-gradient-primary {
+  background: var(--accent-gradient);
+}
+
+.bg-gradient-primary-hover:hover {
+  background: var(--accent-gradient);
+  filter: brightness(1.1);
+}
+
+/* Button gradient styles */
+.btn-gradient {
+  background: var(--accent-gradient);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: var(--accent-gradient);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Shake animation for roast dialog */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
